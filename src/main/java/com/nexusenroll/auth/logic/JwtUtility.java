@@ -14,11 +14,11 @@ public class JwtUtility {
     private static final String SECRET = "NexusEnrollSuperSecretKeyMustBeVeryLongToWorkWithHS256Algorithm12345!";
     private static final Key SECRET_KEY = Keys.hmacShaKeyFor(SECRET.getBytes());
 
-    public static String generateToken(String username, String role) {
+    public static String generateToken(String email, String role) {
         long expirationTime = 1000 * 60 * 60 * 24; // 24 Hours
 
         return Jwts.builder()
-                .setSubject(username)
+                .setSubject(email)
                 .claim("role", role)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expirationTime))

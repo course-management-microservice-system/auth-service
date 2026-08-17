@@ -1,9 +1,11 @@
-com/nexusenroll/auth/db/DatabaseFactory.class
 com/nexusenroll/auth/config/CorsFeature.class
-com/nexusenroll/auth/AuthApplication.class
+com/nexusenroll/auth/db/entity/UserRole.class
 com/nexusenroll/auth/api/AuthResource.class
 com/nexusenroll/auth/logic/JwtUtility.class
 com/nexusenroll/auth/db/UserRepository.class
 com/nexusenroll/auth/logic/AuthenticationManager.class
-com/nexusenroll/auth/db/UserEntity.class
+com/nexusenroll/auth/db/DatabaseFactory.class
+com/nexusenroll/auth/AuthApplication.class
+com/nexusenroll/auth/db/entity/AccountStatus.class
+com/nexusenroll/auth/db/entity/UserEntity.class
 com/nexusenroll/auth/config/CorsFilter.class
