@@ -73,4 +73,68 @@ public class AuthResource {
                     .entity("{\"error\": \"" + e.getMessage() + "\"}").build();
         }
     }
+
+    @GET
+    @Path("/allusers")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getAll() {
+        try {
+            List<UserEntity> faculty = repository.findAll();
+            if (faculty == null || faculty.isEmpty()) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+            return Response.ok(faculty).build();
+        } catch (Exception e) {
+            e.printStackTrace(); // or use a logger
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\": \"" + e.getMessage() + "\"}").build();
+        }
+    }
+
+    @PATCH
+    @Path("/update/{userId}/status")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateUserStatus(
+            @PathParam("userId") String userId,
+            UpdateStatusRequest request) {
+
+        try {
+            UserEntity user = repository.updateUserStatus(userId, request.getStatus());
+
+            if (user == null) {
+                return Response.status(Response.Status.NOT_FOUND)
+                        .entity("{\"error\":\"User not found\"}")
+                        .build();
+            }
+
+            return Response.ok(user).build();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\":\"" + e.getMessage() + "\"}")
+                    .build();
+        }
+    }
+
+    @GET
+    @Path("/active/count")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response countActiveUsers() {
+        try {
+            long count = repository.countActiveUsers();
+
+            return Response.ok(
+                    "{\"count\":" + count + "}").build();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\":\"" + e.getMessage() + "\"}")
+                    .build();
+        }
+    }
 }

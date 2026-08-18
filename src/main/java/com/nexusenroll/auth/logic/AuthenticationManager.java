@@ -60,4 +60,5 @@ public class AuthenticationManager {
 
         return JwtUtility.generateToken(user.getUserId(), user.getRole().toString());
     }
+
 }

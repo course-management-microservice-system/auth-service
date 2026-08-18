@@ -1,11 +1,13 @@
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/api/AuthResource.java
-/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/config/CorsFilter.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/UserRepository.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/DatabaseFactory.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/AuthApplication.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/api/UpdateStatusRequest.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/config/CorsFeature.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/config/CorsFilter.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/entity/UserRole.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/entity/UserEntity.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/entity/AccountStatus.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/logic/JwtUtility.java
-/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/db/DatabaseFactory.java
-/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/AuthApplication.java
+/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/api/PATCH.java
 /home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/logic/AuthenticationManager.java
-/home/Nessa/Micro/auth-service/src/main/java/com/nexusenroll/auth/config/CorsFeature.java

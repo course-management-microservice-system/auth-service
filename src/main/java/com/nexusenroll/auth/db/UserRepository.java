@@ -2,12 +2,14 @@ package com.nexusenroll.auth.db;
 
 import java.util.List;
 
+import com.nexusenroll.auth.db.entity.AccountStatus;
 import com.nexusenroll.auth.db.entity.UserEntity;
 import com.nexusenroll.auth.db.entity.UserRole;
 
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
 @Singleton
 public class UserRepository {
@@ -39,5 +41,52 @@ public class UserRepository {
                 UserEntity.class)
                 .setParameter("role", UserRole.FACULTY)
                 .getResultList();
+    }
+
+    public List<UserEntity> findAll() {
+        return em.createQuery(
+                "SELECT u FROM UserEntity u",
+                UserEntity.class)
+                .getResultList();
+    }
+
+    public UserEntity updateUserStatus(String userId, String status) {
+
+        EntityTransaction transaction = em.getTransaction();
+
+        try {
+            transaction.begin();
+
+            UserEntity user = em.find(UserEntity.class, userId);
+
+            if (user == null) {
+                transaction.rollback();
+                return null;
+            }
+
+            user.setStatus(
+                    AccountStatus.valueOf(status.toUpperCase()));
+
+            transaction.commit();
+
+            return user;
+
+        } catch (Exception e) {
+
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+
+            throw e;
+        }
+    }
+
+    public long countActiveUsers() {
+        return em.createQuery(
+                "SELECT COUNT(u) FROM UserEntity u " +
+                        "WHERE u.status = :statu",
+                Long.class)
+                .setParameter("statu", AccountStatus.ACTIVE)
+                .getSingleResult();
     }
 }
