@@ -137,4 +137,38 @@ public class AuthResource {
                     .build();
         }
     }
+
+    @GET
+    @Path("/search")
+    // @Secured(roles = {"ADMIN"}) // Optional: Restrict to Admin inter-service
+    // calls
+    public Response getUserIdByEmail(@QueryParam("email") String email) {
+        if (email == null || email.trim().isEmpty()) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("{\"error\": \"Email parameter is required.\"}")
+                    .build();
+        }
+
+        try {
+            UserEntity user = repository.findByEmail(email.trim());
+
+            if (user == null) {
+                return Response.status(Response.Status.NOT_FOUND)
+                        .entity("{\"error\": \"User not found with email: " + email + "\"}")
+                        .build();
+            }
+
+            // Return a simple JSON object expected by the Enrollment Service client
+            String jsonResponse = "{\"userId\": \"" + user.getUserId() + "\"}";
+
+            return Response.ok(jsonResponse).build();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"error\": \"" + e.getMessage() + "\"}")
+                    .build();
+        }
+    }
+
 }

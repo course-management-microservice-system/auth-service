@@ -10,6 +10,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.NoResultException;
 
 @Singleton
 public class UserRepository {
@@ -25,14 +26,25 @@ public class UserRepository {
     // public UserEntity findByUsername(String username) {
     // return em.find(UserEntity.class, username);
     // }
+    // public UserEntity findByEmail(String email) {
+    // return em.createQuery(
+    // "SELECT u FROM UserEntity u WHERE u.email = :email",
+    // UserEntity.class)
+    // .setParameter("email", email)
+    // .getResultStream()
+    // .findFirst()
+    // .orElse(null);
+    // }
     public UserEntity findByEmail(String email) {
-        return em.createQuery(
-                "SELECT u FROM UserEntity u WHERE u.email = :email",
-                UserEntity.class)
-                .setParameter("email", email)
-                .getResultStream()
-                .findFirst()
-                .orElse(null);
+        try {
+            return em.createQuery(
+                    "SELECT u FROM UserEntity u WHERE u.email = :email",
+                    UserEntity.class)
+                    .setParameter("email", email)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            return null; // User not found
+        }
     }
 
     public List<UserEntity> findAllFaculty() {
@@ -89,4 +101,5 @@ public class UserRepository {
                 .setParameter("statu", AccountStatus.ACTIVE)
                 .getSingleResult();
     }
+
 }
